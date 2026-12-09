@@ -112,14 +112,14 @@ function rerack(): void {
   renderPocketedList()
   updateStats()
   controller.setPhase('ready')
-  showToast('重新摆球！')
+  showToast('Re-racked!')
 }
 
 function victory(): void {
   finished = true
   elapsedBeforeStop += startTime === null ? 0 : performance.now() - startTime
   startTime = null
-  showToast(`清台成功！🏆 共 ${shots} 杆，用时 ${formatTime(elapsedBeforeStop)}`, 6000)
+  showToast(`Table cleared! 🏆 ${shots} shots in ${formatTime(elapsedBeforeStop)}`, 6000)
 }
 
 function setup(scan: DesktopScanResult): void {
@@ -131,7 +131,7 @@ function setup(scan: DesktopScanResult): void {
 
   omittedNoteEl.textContent =
     scan.omitted.length > 0
-      ? `${scan.omitted.length} 个桌面项目超出 15 球上限，未上桌`
+      ? `${scan.omitted.length} desktop item(s) did not fit the 15-ball rack`
       : ''
 
   controller = new CueController(canvas, {
@@ -152,12 +152,12 @@ function setup(scan: DesktopScanResult): void {
       const index = balls.findIndex((b) => b.isCue)
       if (index >= 0) balls[index] = cue
       else balls.unshift(cue)
-      showToast('母球已放置，继续击球')
+      showToast('Cue ball placed, take your shot')
     },
     onOpen: (ball: BallEntity) => {
       if (!ball.item) return
       void window.desktopPool.openPath(ball.item.path).then((error) => {
-        if (error) showToast(`打开失败：${error}`)
+        if (error) showToast(`Failed to open: ${error}`)
       })
     }
   })
@@ -168,7 +168,7 @@ function setup(scan: DesktopScanResult): void {
     engine.removeBall(ball)
     if (ball.isCue) {
       pendingBallInHand = true
-      showToast('母球落袋！点击台面空白处重新放置')
+      showToast('Scratch! Click an open spot to place the cue ball')
     } else {
       remaining = Math.max(0, remaining - 1)
       renderPocketedList()
@@ -192,9 +192,9 @@ function setup(scan: DesktopScanResult): void {
 
   loadingEl.classList.add('hidden')
   if (items.length === 0) {
-    showToast('桌面上没有文件或文件夹，只有母球可练习。按 R 重新摆球，Esc 退出。', 6000)
+    showToast('Your Desktop is empty — only the cue ball is available. Press R to re-rack, Esc to quit.', 6000)
   } else {
-    showToast('拖拽瞄准、松手击球；双击球打开对应文件；Esc 退出并恢复桌面', 5000)
+    showToast('Drag to aim, release to shoot. Double-click a ball to open its file. Esc quits and restores the desktop.', 5000)
   }
 
   let lastTime = performance.now()
@@ -270,5 +270,5 @@ window.desktopPool
   })
   .catch((error) => {
     console.error('Failed to scan desktop:', error)
-    loadingEl.textContent = '扫描桌面失败，请重启应用。'
+    loadingEl.textContent = 'Failed to scan the desktop. Please restart the app.'
   })
