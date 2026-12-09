@@ -1,0 +1,8 @@
+# Project-wide pnpm policy, committed for every contributor and CI runner.
+allowBuilds:
+  # Transitive dependency of electron-builder's Squirrel.Windows target.
+  # Desktop Pool uses NSIS, so its postinstall script is never needed.
+  electron-winstaller: false
+# Track current Electron releases; pnpm 11 otherwise blocks packages younger
+# than 24h on clean machines via the minimumReleaseAge supply-chain default.
+minimumReleaseAge: 0

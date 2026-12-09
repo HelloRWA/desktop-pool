@@ -23,9 +23,7 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        # pnpm 11 defaults to a 24h minimum package age; this app tracks
-        # current Electron releases, so opt out on the trusted CI runner.
-        run: pnpm install --frozen-lockfile --config.minimumReleaseAge=0
+        run: pnpm install --frozen-lockfile
 
       - name: Typecheck
         run: pnpm typecheck
