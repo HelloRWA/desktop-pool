@@ -76,7 +76,7 @@ async function captureSnapshot(): Promise<PlatformSnapshot | null> {
 async function applySnapshot(snapshot: PlatformSnapshot): Promise<void> {
   switch (snapshot.kind) {
     case 'mac':
-      await mac.apply(snapshot)
+      await mac.apply()
       break
     case 'windows':
       await windows.apply()

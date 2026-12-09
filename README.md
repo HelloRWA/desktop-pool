@@ -55,7 +55,7 @@ Requires Node.js 20+ and pnpm.
 pnpm install
 pnpm dev          # launch with hot reload
 pnpm typecheck    # strict TypeScript check
-pnpm test         # vitest unit tests (28 tests: physics rules, table geometry, OS command builders)
+pnpm test         # vitest: 33 tests covering physics, table geometry, pockets and OS commands
 pnpm build        # production build into out/
 pnpm dist:mac     # package for the current platform (also dist:win / dist:linux)
 ```

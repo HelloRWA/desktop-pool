@@ -48,7 +48,7 @@ export async function readSnapshot(): Promise<MacSnapshot> {
   }
 }
 
-export async function apply(snapshot: MacSnapshot): Promise<void> {
+export async function apply(): Promise<void> {
   await run(macCommands.write(false))
   try {
     await run(macCommands.restartFinder())
@@ -56,7 +56,6 @@ export async function apply(snapshot: MacSnapshot): Promise<void> {
     // Finder should always be running; do not fail the hide if killall errors.
     console.warn('[hide-icons:mac] Finder restart failed:', error)
   }
-  void snapshot
 }
 
 export async function restore(snapshot: MacSnapshot): Promise<void> {
