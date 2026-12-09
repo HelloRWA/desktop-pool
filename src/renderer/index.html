@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Pool</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="table"></canvas>
+
+    <header id="hud-top" class="hud">
+      <div id="stats" class="stats">
+        <div class="stat"><span class="stat-label">Shots</span><span id="stat-shots">0</span></div>
+        <div class="stat"><span class="stat-label">Time</span><span id="stat-time">0:00</span></div>
+        <div class="stat">
+          <span class="stat-label">Balls left</span><span id="stat-remaining">0</span>
+        </div>
+      </div>
+      <div id="actions">
+        <button id="btn-rerack" class="hud-button" title="Re-rack (R)">↻ Re-rack</button>
+        <button id="btn-exit" class="hud-button danger" title="Exit and restore desktop (Esc)">
+          ✕ Exit
+        </button>
+      </div>
+    </header>
+
+    <aside id="side-panel" class="hud">
+      <h2>Pocketed</h2>
+      <div id="pocketed-list"></div>
+      <p id="omitted-note"></p>
+    </aside>
+
+    <div id="power-wrap">
+      <div id="power-track">
+        <div id="power-fill"></div>
+      </div>
+      <span>Power</span>
+    </div>
+
+    <div id="toast"></div>
+
+    <div id="loading">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <p>Hiding desktop icons and racking your files…</p>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

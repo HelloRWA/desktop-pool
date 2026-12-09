@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+.DS_Store
+.env
+# Local pnpm supply-chain policy file, machine-specific
+pnpm-workspace.yaml
+# Scratch files
+tmp/

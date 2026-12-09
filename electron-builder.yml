@@ -1,0 +1,33 @@
+appId: com.hellorwa.desktop-pool
+productName: Desktop Pool
+copyright: Copyright © 2026 HelloRWA
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+asar: true
+# No auto-update provider; releases are plain GitHub Release artifacts.
+publish: null
+mac:
+  category: public.app-category.games
+  icon: build/icon.png
+  target:
+    - dmg
+    - zip
+win:
+  icon: build/icon.png
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+linux:
+  category: Game
+  icon: build/icon.png
+  target:
+    - AppImage
+    - deb

@@ -1,0 +1,47 @@
+{
+  "name": "desktop-pool",
+  "version": "0.1.0",
+  "description": "Turn your desktop icons into billiard balls and play pool right on your desktop. Cross-platform (macOS, Windows, Linux).",
+  "main": "out/main/index.js",
+  "author": "HelloRWA",
+  "license": "MIT",
+  "packageManager": "pnpm@11.20.0",
+  "homepage": "https://github.com/HelloRWA/desktop-pool",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HelloRWA/desktop-pool.git"
+  },
+  "keywords": [
+    "electron",
+    "billiards",
+    "pool",
+    "desktop",
+    "fun",
+    "physics",
+    "matter-js",
+    "cross-platform"
+  ],
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dist": "electron-vite build && electron-builder",
+    "dist:mac": "electron-vite build && electron-builder --mac",
+    "dist:win": "electron-vite build && electron-builder --win",
+    "dist:linux": "electron-vite build && electron-builder --linux"
+  },
+  "dependencies": {
+    "matter-js": "^0.20.0"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2",
+    "@types/node": "^26.6.11",
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
